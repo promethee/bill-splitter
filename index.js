@@ -10,7 +10,7 @@ const getData = (price, tip, parts) => {
     return { priceWithTip, priceForEach, tipValue };
 }
 
-const updateCalculation = (ev) => {
+const updateCalculation = () => {
     if (elKeys.some(key => el[key].value.length === 0 || isNaN(el[key].value))) {
         el.result.innerHTML = "???";
         return;
@@ -22,7 +22,13 @@ const updateCalculation = (ev) => {
 
     const { priceWithTip, priceForEach, tipValue } = getData(price, tip, parts);
 
-    el.result.innerHTML = `${priceForEach}€ each, ${tipValue}€ tip, ${priceWithTip}€ total (rounded up)`;
+    const tipText = tipValue === 0 ? "no tip" : `${tipValue}€ tip`;
+
+    if (parts === 1) {
+        el.result.innerHTML = `${priceWithTip}€ total, ${tipText} (rounded up)`;
+    } else {
+        el.result.innerHTML = `${priceForEach}€ each, ${tipText}, ${priceWithTip}€ total (rounded up)`;
+    }
 };
 
 const start = () => {
@@ -30,13 +36,19 @@ const start = () => {
     const expected = JSON.stringify({ priceWithTip: 120, priceForEach: 24, tipValue: 20 });
     console.assert(result === expected, "getDate(price, tip, parts) did not return the expected result")
 
+    el.price = document.querySelector("#price");
+    el.tip = document.querySelector("#tip");
+    el.parts = document.querySelector("#parts");
     el.result = document.querySelector("#result");
 
+    el.price.value = 100;
+    el.tip.value = 5;
+    el.parts.value = 1;
+
     ["price", "tip", "parts"].forEach(key => {
-        el[key] = document.querySelector(`#${key}`);
-        el[key].value = "";
         el[key].addEventListener("input", updateCalculation);
     });
+    updateCalculation()
 };
 
 document.addEventListener("DOMContentLoaded", start);
