@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bill Splitter</title>
+    <script src="index.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="main" class="container">
+      <div class="centered">
+        <h1>Bill Splitter</h1>
+        <div>
+          <input id="price" type="number" min="1" placeholder="price" size="10" step=".5" pattern="[0-9]+" />&nbsp;+&nbsp;<input id="tip" type="number" min="0" placeholder="tip" size="3" step="5" />%&nbsp;/&nbsp;<input id="parts" type="number" min="1" placeholder="participants"  size="10" step="1"/>
+        </div>
+        <h2>=</h2>
+        <div id="result">???</div>
+      </div>
+    </div>
+  </body>
+</html>

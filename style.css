@@ -1,0 +1,27 @@
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.centered {
+  margin: auto;
+}
+
+h1, h2, #result {
+  text-align: center;
+}
+
+input:invalid {
+  box-shadow: 0 0 5px red;
+}
